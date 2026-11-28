@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Muslim</title>
+
+<button onclick="enableAdhanNotifications()" class="smallbtn">
+🔔 چالاککردنی ئاگادارکردنەوەی بانگ
+</button>
+
+<style>
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
+
+body{
+font-family:Arial,sans-serif;
+background:#071b16;
+color:white;
+padding-bottom:100px;
+}
+
+header{
+text-align:center;
+padding:25px 15px;
+background:linear-gradient(135deg,#0b3d30,#145e46);
+}
+
+header h1{
+font-size:27px;
+}
+
+header p{
+margin-top:8px;
+color:#d0e9da;
+}
+
+.page{
+display:none;
+padding:18px;
+}
+
+.page.active{
+display:block;
+}
+
+.card{
+background:#102a22;
+padding:20px;
+border-radius:20px;
+margin-bottom:18px;
+border:1px solid #234738;
+}
+
+.card h2{
+margin-bottom:15px;
+}
+
+select{
+width:100%;
+padding:15px;
+border-radius:12px;
+background:#183b2f;
+color:white;
+border:1px solid #426b57;
+font-size:16px;
+}
+
+.next{
+background:#1b5540;
+padding:20px;
+border-radius:18px;
+text-align:center;
+margin-bottom:18px;
+}
+
+.next h3{
+margin-bottom:12px;
+}
+
+#countdown{
+font-size:27px;
+color:#a9f5c9;
+direction:ltr;
+margin-top:10px;
+}
+
+.prayer{
+display:flex;
+justify-content:space-between;
+background:#16372b;
+padding:15px;
+border-radius:13px;
+margin-top:10px;
+}
+
+.zikr{
+text-align:center;
+padding:25px 10px;
+line-height:2.3;
+font-size:24px;
+}
+
+.counter{
+font-size:45px;
+color:#9af2c0;
+text-align:center;
+margin:20px;
+}
+
+button{
+cursor:pointer;
+border:none;
+border-radius:14px;
+padding:16px;
+font-size:17px;
+font-weight:bold;
+color:white;
+background:#21835d;
+width:100%;
+}
+
+button:active{
+transform:scale(.97);
+}
+
+.smallbtn{
+background:#315847;
+margin-top:10px;
+}
+
+.coins{
+font-size:38px;
+color:#f5cf62;
+text-align:center;
+padding:15px;
+}
+
+.level{
+font-size:23px;
+text-align:center;
+margin:10px;
+color:#a9f5c9;
+}
+
+.progress{
+width:100%;
+height:16px;
+background:#253d33;
+border-radius:20px;
+overflow:hidden;
+margin:15px 0;
+}
+
+.progressbar{
+width:0%;
+height:100%;
+background:linear-gradient(90deg,#4ade80,#b8f5c9);
+transition:width .4s;
+}
+
+.bottom{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+background:#0b241b;
+display:flex;
+justify-content:space-around;
+padding:9px 5px 13px;
+z-index:100;
+}
+
+.navbtn{
+width:25%;
+background:transparent;
+color:#9bb5a7;
+padding:9px 3px;
+font-size:13px;
+}
+
+.navbtn.active{
+background:#1d4936;
+color:#b9f5cf;
+}
+
+.navbtn span{
+display:block;
+font-size:25px;
+margin-bottom:5px;
+}
+
+.quran-ayah{
+font-size:25px;
+line-height:2.5;
+padding:18px;
+text-align:center;
+border-bottom:1px solid #234738;
+}
+
+.quran-controls button{
+margin-top:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🕌 I'm Muslim</h1>
+<p>بەخێربێیت بۆ بەرنامەی I'm Muslim</p>
+</header>
+
+<!-- HOME -->
+<section class="page active" id="home">
+
+<div class="card">
+<h2>📍 شار هەڵبژێرە</h2>
+<select id="city"></select>
+</div>
+
+<div class="next">
+<h3>🕌 نوێژی داهاتوو</h3>
+<div id="nextPrayer">...</div>
+<div id="countdown">--:--:--</div>
+</div>
+
+<div class="card">
+<h2>🕌 کاتی نوێژەکان</h2>
+<div id="prayers">...</div>
+</div>
+
+</section>
+
+<!-- ZIKR -->
+<section class="page" id="zikr">
+
+<div class="card">
+<h2>📿 زیکر</h2>
+
+<select id="zikrSelect">
+<option value="سُبْحَانَ اللَّهِ">سُبْحَانَ اللَّهِ</option>
+<option value="الْحَمْدُ لِلَّهِ">الْحَمْدُ لِلَّهِ</option>
+<option value="اللَّهُ أَكْبَرُ">اللَّهُ أَكْبَرُ</option>
+<option value="لَا إِلَهَ إِلَّا اللَّهُ">لَا إِلَهَ إِلَّا اللَّهُ</option>
+<option value="أَسْتَغْفِرُ اللَّهَ">أَسْتَغْفِرُ اللَّهَ</option>
+</select>
+
+<div class="zikr" id="zikrText">
+سُبْحَانَ اللَّهِ
+</div>
+
+<div class="counter" id="zikrCount">0</div>
+
+<button onclick="countZikr()">📿 زیکر</button>
+<button class="smallbtn" onclick="resetZikr()">ڕیسێت</button>
+</div>
+
+</section>
+
+<!-- ISTIGHFAR -->
+<section class="page" id="istighfar">
+
+<div class="card">
+<h2>🤲 ئیستغفار</h2>
+
+<div class="zikr">
+أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ
+</div>
+
+<div class="counter" id="istCount">0</div>
+
+<button onclick="addIst()">🤲 ئیستغفار</button>
+
+<button class="smallbtn" onclick="resetIst()">ڕیسێت ژمێرەر</button>
+
+<p id="message" style="text-align:center;margin-top:15px"></p>
+</div>
+
+</section>
+
+<!-- COINS -->
+<section class="page" id="coins">
+
+<div class="card">
+<h2>🪙 کۆینەکان</h2>
+
+<div class="coins">
+🪙 <span id="coinTotal">0</span>
+</div>
+
+<div class="level">
+🏆 Level <span id="level">1</span>
+</div>
+
+<div class="progress">
+<div class="progressbar" id="bar"></div>
+</div>
+
+<p style="text-align:center" id="progressText">0 / 100</p>
+
+<p style="text-align:center;margin-top:15px;color:#b5d6c2">
+100 کۆین = 1 Level
+</p>
+</div>
+
+</section>
+
+<!-- QURAN -->
+<section class="page" id="quran">
+<div class="card">
+<h2>📖 قورئانی پیرۆز</h2>
+<select id="surahSelect">
+<option value="">سوڕەت هەڵبژێرە</option>
+</select>
+<button onclick="loadSurah()" style="margin-top:10px">کردنەوەی سوڕەت</button>
+</div>
+
+<div class="card">
+<h2 id="surahTitle" style="text-align:center"></h2>
+
+<select id="quranReciter">
+<option value="ar.alafasy">مشاري العفاسي</option>
+<option value="ar.abdulbasit">عبد الباسط عبد الصمد</option>
+<option value="ar.husary">محمود خليل الحصري</option>
+<option value="ar.minshawi">محمد صديق المنشاوي</option>
+<option value="ar.sudais">عبد الرحمن السديس</option>
+</select>
+
+<button onclick="playSurah()">▶️ گوێگرتن</button>
+<button class="smallbtn" onclick="stopQuran()">⏹ وەستان</button>
+
+<div id="quranText" style="margin-top:15px"></div>
+</div>
+
+<div class="card">
+<button onclick="previousSurah()">سوڕەتی پێشوو</button>
+<button class="smallbtn" onclick="nextSurah()">سوڕەتی داهاتوو</button>
+</div>
+</section>
+
+<!-- BOTTOM -->
+<nav class="bottom">
+
+<button class="navbtn active" onclick="showPage('home',this)">
+<span>🕌</span>Home
+</button>
+
+<button class="navbtn" onclick="showPage('quran',this)">
+<span>📖</span>Quran
+</button>
+
+<button class="navbtn" onclick="showPage('zikr',this)">
+<span>📿</span>Zikr
+</button>
+
+<button class="navbtn" onclick="showPage('istighfar',this)">
+<span>🤲</span>Istighfar
+</button>
+
+<button class="navbtn" onclick="showPage('coins',this)">
+<span>🪙</span>Coins
+</button>
+
+</nav>
+
+<script>
+
+// NAVIGATION
+
+function showPage(id,btn){
+
+document.querySelectorAll('.page').forEach(p=>{
+p.classList.remove('active');
+});
+
+document.getElementById(id).classList.add('active');
+
+document.querySelectorAll('.navbtn').forEach(b=>{
+b.classList.remove('active');
+});
+
+btn.classList.add('active');
+}
+
+// CITIES
+
+const cities={
+"هەولێر":[36.1911,44.0092],
+"سلێمانی":[35.557,45.435],
+"دهۆک":[36.867,42.950],
+"هەڵەبجە":[35.177,45.986],
+"زاخۆ":[37.148,42.686],
+"ئاکرێ":[36.738,43.894],
+"کۆیە":[36.088,44.627],
+"ڕانیە":[36.255,44.883],
+"قەڵادزێ":[36.185,45.111],
+"چەمچەماڵ":[35.535,44.825],
+"سۆران":[36.653,44.544],
+"ڕەواندز":[36.616,44.525],
+"کەلار":[34.628,45.323],
+"دربەندیخان":[35.114,45.704],
+"پێنجوێن":[35.618,45.955],
+"سەیدسادق":[35.335,45.862],
+"شەقڵاوە":[36.402,44.312],
+"میرگاسۆر":[36.850,44.450],
+"بەڵە":[36.800,44.700],
+"ئامێدی":[37.180,43.480],
+"بەرزان":[36.900,44.100],
+"سێمێل":[36.320,43.120],
+"شێخان":[36.680,43.350],
+"بەردەڕەش":[36.850,43.200],
+"عەقڕە":[36.750,43.900],
+"کانی":[37.050,42.550],
+"بامەرنی":[37.100,43.450],
+"گەرمیان":[34.800,45.450]
+};
+
+const citySelect=document.getElementById('city');
+
+Object.keys(cities).forEach(name=>{
+let option=document.createElement('option');
+option.value=name;
+option.textContent=name;
+citySelect.appendChild(option);
+});
+
+citySelect.value=localStorage.getItem('muslimCity')||'سلێمانی';
+
+citySelect.onchange=()=>{
+localStorage.setItem('muslimCity',citySelect.value);
+calculatePrayerTimes();
+};
+
+// PRAYER CALCULATOR OFFLINE
+
+function toRad(d){
+return d*Math.PI/180;
+}
+
+function toDeg(r){
+return r*180/Math.PI;
+}
+
+function solarPosition(day){
+
+const gamma=2*Math.PI/365*(day-1);
+
+const eq=229.18*(0.000075+
+0.001868*Math.cos(gamma)-
+0.032077*Math.sin(gamma)-
+0.014615*Math.cos(2*gamma)-
+0.040849*Math.sin(2*gamma));
+
+const decl=0.006918-
+0.399912*Math.cos(gamma)+
+0.070257*Math.sin(gamma)-
+0.006758*Math.cos(2*gamma)+
+0.000907*Math.sin(2*gamma)-
+0.002697*Math.cos(3*gamma)+
+0.00148*Math.sin(3*gamma);
+
+return{eq,decl};
+}
+
+function angleTime(angle,lat,decl){
+
+const c=(Math.sin(toRad(angle))-
+Math.sin(toRad(lat))*Math.sin(decl))/
+(Math.cos(toRad(lat))*Math.cos(decl));
+
+if(c>1||c<-1)return null;
+
+return toDeg(Math.acos(c));
+}
+
+function calculateDayTimes(lat,lon,date){
+
+const day=Math.floor(
+(date-new Date(date.getFullYear(),0,0))/86400000
+);
+
+const {eq,decl}=solarPosition(day);
+
+const timezone=3;
+
+const noon=12+(timezone*60-lon*4-eq)/60;
+
+const sunriseAngle=angleTime(-0.833,lat,decl);
+const fajrAngle=angleTime(-18,lat,decl);
+const ishaAngle=angleTime(-17,lat,decl);
+
+const sunrise=sunriseAngle===null?null:
+noon-sunriseAngle/15;
+
+const sunset=sunriseAngle===null?null:
+noon+sunriseAngle/15;
+
+const fajr=fajrAngle===null?null:
+noon-fajrAngle/15;
+
+const isha=ishaAngle===null?null:
+noon+ishaAngle/15;
+
+const asrFactor=1;
+
+const asrAngle=toDeg(Math.atan(
+1/(asrFactor+Math.tan(Math.abs(toRad(lat)-decl)))
+));
+
+const asrHourAngle=angleTime(asrAngle,lat,decl);
+
+const asr=asrHourAngle===null?null:
+noon+asrHourAngle/15;
+
+return{
+fajr,
+sunrise,
+dhuhr:noon,
+asr,
+maghrib:sunset,
+isha
+};
+}
+
+function formatTime(value){
+
+if(value===null)return '--:--';
+
+let h=Math.floor(value);
+let m=Math.round((value-h)*60);
+
+if(m>=60){
+h++;
+m=0;
+}
+
+h=((h%24)+24)%24;
+
+return String(h).padStart(2,'0')+':'+
+String(m).padStart(2,'0');
+}
+
+let prayerData=null;
+
+function calculatePrayerTimes(){
+
+const city=citySelect.value;
+const coords=cities[city];
+
+if(!coords){
+document.getElementById('prayers').textContent='شار دیاری نەکرا';
+return;
+}
+
+prayerData=calculateDayTimes(
+coords[0],
+coords[1],
+new Date()
+);
+
+const names={
+fajr:'بەیانی',
+sunrise:'هەڵاتنی خۆر',
+dhuhr:'نیوەڕۆ',
+asr:'عەسر',
+maghrib:'مەغریب',
+isha:'عیشا'
+};
+
+let html='';
+
+Object.keys(names).forEach(key=>{
+html+=`
+<div class="prayer">
+<span>${names[key]}</span>
+<span>${formatTime(prayerData[key])}</span>
+</div>`;
+});
+
+document.getElementById('prayers').innerHTML=html;
+
+updateCountdown();
+}
+
+function updateCountdown(){
+
+if(!prayerData)return;
+
+const keys=['fajr','dhuhr','asr','maghrib','isha'];
+
+const names={
+fajr:'بەیانی',
+dhuhr:'نیوەڕۆ',
+asr:'عەسر',
+maghrib:'مەغریب',
+isha:'عیشا'
+};
+
+const now=new Date();
+
+let next=null;
+
+for(const key of keys){
+
+const value=prayerData[key];
+
+if(value===null)continue;
+
+let h=Math.floor(value);
+let m=Math.round((value-h)*60);
+
+if(m>=60){
+h++;
+m=0;
+}
+
+const t=new Date();
+t.setHours(h,m,0,0);
+
+if(t>now){
+next={key,time:t};
+break;
+}
+}
+
+if(!next){
+
+const value=prayerData.fajr;
+
+if(value===null)return;
+
+let h=Math.floor(value);
+let m=Math.round((value-h)*60);
+
+if(m>=60){
+h++;
+m=0;
+}
+
+const t=new Date();
+t.setDate(t.getDate()+1);
+t.setHours(h,m,0,0);
+
+next={key:'fajr',time:t};
+}
+
+document.getElementById('nextPrayer').textContent=
+names[next.key];
+
+const diff=next.time-now;
+
+const h=Math.floor(diff/3600000);
+const m=Math.floor((diff%3600000)/60000);
+const s=Math.floor((diff%60000)/1000);
+
+document.getElementById('countdown').textContent=
+String(h).padStart(2,'0')+':'+
+String(m).padStart(2,'0')+':'+
+String(s).padStart(2,'0');
+}
+
+setInterval(updateCountdown,1000);
+
+// ZIKR
+
+let zikrCount=0;
+
+document.getElementById('zikrSelect').onchange=()=>{
+document.getElementById('zikrText').textContent=
+document.getElementById('zikrSelect').value;
+};
+
+function countZikr(){
+zikrCount++;
+document.getElementById('zikrCount').textContent=zikrCount;
+}
+
+function resetZikr(){
+zikrCount=0;
+document.getElementById('zikrCount').textContent=0;
+}
+
+// COINS
+
+let coins=Number(localStorage.getItem('muslimCoins')||0);
+let istCount=Number(localStorage.getItem('muslimIstCount')||0);
+
+function updateCoins(){
+
+document.getElementById('coinTotal').textContent=coins;
+
+const level=Math.floor(coins/100)+1;
+const progress=coins%100;
+
+document.getElementById('level').textContent=level;
+document.getElementById('bar').style.width=progress+'%';
+
+document.getElementById('progressText').textContent=
+progress+' / 100';
+
+document.getElementById('istCount').textContent=istCount;
+
+localStorage.setItem('muslimCoins',coins);
+localStorage.setItem('muslimIstCount',istCount);
+}
+
+function addIst(){
+
+istCount++;
+coins++;
+
+updateCoins();
+
+document.getElementById('message').textContent=
+'🪙 1 کۆین زیاد کرا';
+}
+
+function resetIst(){
+
+istCount=0;
+
+updateCoins();
+
+document.getElementById('message').textContent=
+'ژمێرەر ڕیسێت کرا';
+}
+
+// QURAN
+
+const surahSelect=document.getElementById('surahSelect');
+const quranText=document.getElementById('quranText');
+const surahTitle=document.getElementById('surahTitle');
+
+let quranSurahNumber=0;
+let quranAudioList=[];
+let quranAudioIndex=0;
+let isPlayingSurah=false;
+
+const quranAudio=new Audio();
+
+async function populateSurahList(){
+
+try{
+
+const response=await fetch('https://api.alquran.cloud/v1/surah');
+const result=await response.json();
+
+result.data.forEach(s=>{
+const opt=document.createElement('option');
+opt.value=s.number;
+opt.textContent=s.number+' - '+s.name+' ('+s.englishName+')';
+surahSelect.appendChild(opt);
+});
+
+}catch(err){
+
+surahSelect.innerHTML='<option value="">لیست سوڕەتەکان بارنەبوو</option>';
+
+}
+
+}
+
+async function loadSurah(){
+
+quranSurahNumber=Number(surahSelect.value);
+
+if(!quranSurahNumber)return;
+
+stopQuran();
+quranText.innerHTML='⏳ بارکردن...';
+
+try{
+
+const response=await fetch(
+'https://api.alquran.cloud/v1/surah/'+quranSurahNumber+'/quran-uthmani'
+);
+
+const result=await response.json();
+const surah=result.data;
+
+surahTitle.textContent=surah.name+' — '+surah.englishName;
+
+quranText.innerHTML=
+'<div class="quran-ayah">'+
+surah.ayahs.map(a=>
+a.text+
+'<span style="color:#d4af37;font-size:18px"> ۞ </span>'
+).join('')+
+'</div>';
+
+await fetchSurahAudio();
+
+}catch(err){
+
+quranText.textContent='بارکردنی سوورەت سەرکەوتوو نەبوو؛ ئینتەرنێت بپشکنە.';
+
+}
+
+}
+
+async function fetchSurahAudio(){
+
+try{
+
+const edition=document.getElementById('quranReciter').value;
+
+const response=await fetch(
+'https://api.alquran.cloud/v1/surah/'+quranSurahNumber+'/'+edition
+);
+
+const result=await response.json();
+
+quranAudioList=result.data.ayahs.map(a=>a.audio);
+quranAudioIndex=0;
+
+}catch(err){
+
+quranAudioList=[];
+
+}
+
+}
+
+function playSurah(){
+
+if(!quranAudioList.length){
+
+alert('سەرەتا سوورەتەکە بار بکە');
+return;
+
+}
+
+quranAudioIndex=0;
+isPlayingSurah=true;
+playCurrentAyah();
+
+}
+
+function playCurrentAyah(){
+
+if(!isPlayingSurah)return;
+
+if(quranAudioIndex>=quranAudioList.length){
+isPlayingSurah=false;
+return;
+}
+
+quranAudio.src=quranAudioList[quranAudioIndex];
+
+quranAudio.play().catch(()=>{});
+
+}
+
+quranAudio.onended=()=>{
+
+if(!isPlayingSurah)return;
+
+quranAudioIndex++;
+
+if(quranAudioIndex<quranAudioList.length){
+playCurrentAyah();
+}else{
+isPlayingSurah=false;
+}
+
+};
+
+function stopQuran(){
+
+isPlayingSurah=false;
+quranAudio.pause();
+quranAudio.currentTime=0;
+quranAudioIndex=0;
+
+}
+
+async function nextSurah(){
+
+if(quranSurahNumber<114){
+
+quranSurahNumber++;
+surahSelect.value=quranSurahNumber;
+await loadSurah();
+
+}
+
+}
+
+async function previousSurah(){
+
+if(quranSurahNumber>1){
+
+quranSurahNumber--;
+surahSelect.value=quranSurahNumber;
+await loadSurah();
+
+}
+
+}
+
+document.getElementById('quranReciter').addEventListener('change',fetchSurahAudio);
+
+populateSurahList();
+
+// START
+
+updateCoins();
+calculatePrayerTimes();
+
+</script>
+
+<script>
+
+let adhanNotificationEnabled=false;
+let lastAdhanKey="";
+
+async function enableAdhanNotifications(){
+
+if(!("Notification" in window)){
+alert("ئەم وێبگەڕە Notifications پشتگیری ناکات");
+return;
+}
+
+const permission=await Notification.requestPermission();
+
+if(permission==="granted"){
+adhanNotificationEnabled=true;
+alert("ئاگادارکردنەوە چالاک کرا 🔔");
+checkAdhanNotification();
+}else{
+alert("ڕێگە بە Notifications بدە لە Settings");
+}
+
+}
+
+function checkAdhanNotification(){
+
+if(!adhanNotificationEnabled || !prayerData)return;
+
+const keys=['fajr','dhuhr','asr','maghrib','isha'];
+
+const names={
+fajr:'بەیانی',
+dhuhr:'نیوەڕۆ',
+asr:'عەسر',
+maghrib:'مەغریب',
+isha:'عیشا'
+};
+
+const now=new Date();
+
+for(const key of keys){
+
+const value=prayerData[key];
+
+if(value===null)continue;
+
+let h=Math.floor(value);
+let m=Math.round((value-h)*60);
+
+if(m>=60){
+h++;
+m=0;
+}
+
+const prayerTime=new Date();
+prayerTime.setHours(h,m,0,0);
+
+const id=now.toDateString()+key;
+
+if(
+now.getHours()===prayerTime.getHours() &&
+now.getMinutes()===prayerTime.getMinutes() &&
+lastAdhanKey!==id
+){
+
+lastAdhanKey=id;
+
+new Notification("🕌 کاتی نوێژ",{
+body:"کاتی نوێژی "+names[key]+" گەیشت",
+});
+}
+
+}
+
+}
+
+setInterval(checkAdhanNotification,10000);
+
+</script>
+
+<script>
+function testNotification(){
+
+if(!("Notification" in window)){
+alert("Notification پشتگیری ناکرێت");
+return;
+}
+
+if(Notification.permission==="granted"){
+
+new Notification("🕌 I'm Muslim",{
+body:"ئەمە Notification ـی تاقیکردنەوەیە 🔔"
+});
+
+}else{
+
+Notification.requestPermission().then(permission=>{
+
+if(permission==="granted"){
+
+new Notification("🕌 I'm Muslim",{
+body:"ئەمە Notification ـی تاقیکردنەوەیە 🔔"
+});
+
+}
+
+});
+
+}
+
+}
+</script>
+</body>
+</html>
